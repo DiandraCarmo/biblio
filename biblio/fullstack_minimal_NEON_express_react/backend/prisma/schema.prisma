@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresq l"
+}
+
+model usuario {
+  id              Int     @id @default(autoincrement())  
+  cpf             String
+  email           String
+  nome            String
+  emprestimos     emprestimo[] 
+  adm             boolean
+}
+
+model livro {
+  id              Int     @id @default(autoincrement())  
+  isbn            String
+  titulo          String
+  sinopse         String
+  autorId         Int
+  autor           autor   @relation(fields: [autorId], references: [id])
+}
+
+model autor {
+  id              Int     @id @default(autoincrement())  
+  cpf             String
+  nome            String
+  nacionalidade   String
+  data_nascimento DateTime
+  biografia       String
+  livros livro[] 
+}
+
+model emprestimo {
+  id              Int      @id @default(autoincrement())  
+  inicio          DateTime
+  devolução       DateTime
+  livroId         Int
+  livro           livro    @relation(fields: [livroId], references: [id])
+  usuarioId       Int
+  usuario         usuario  @relation(fields: [usuarioId], references: [id])
+}
+
+
